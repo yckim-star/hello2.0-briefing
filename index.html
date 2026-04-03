@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Naming & Visual Briefing — hello 2.0</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+/* Font Setup: Pretendard only */
+:root {
+    --bg: #ffffff;
+    --card: #f7f8fa;
+    --border: #e2e4e9;
+    --text: #1a1a2e;
+    --muted: #5f6578;
+    --accent-blue: #2563eb;
+    --accent-green: #059669;
+    --accent-purple: #7c3aed;
+    --accent-coral: #dc2626;
+    --accent-teal: #0d9488;
+    --accent-amber: #d97706;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.slide {
+    width: 100vw;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+@media(max-width:900px) { .slide { padding: 2rem 1.2rem; } }
+
+.slide-num { position: absolute; top: 2rem; right: 3rem; font-size: 1rem; color: var(--muted); letter-spacing: 2px; font-weight: 600; }
+/* 🌟 표지 제목 줄 간격(line-height)을 1.15에서 1.4로 넓혔습니다 */
+h1 { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.4; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.3; margin-bottom: 1rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.8rem; }
+p { font-size: 1.4rem; line-height: 1.85; color: var(--muted); max-width: 800px; font-weight: 400; }
+
+.accent { color: var(--accent-blue); }
+.green { color: var(--accent-green); }
+.purple { color: var(--accent-purple); }
+.coral { color: var(--accent-coral); }
+.teal { color: var(--accent-teal); }
+.amber { color: var(--accent-amber); }
+
+/* Cover & Common UI */
+.cover { justify-content: center; align-items: center; text-align: center; background: #f8fafc; }
+.cover-line { width: 120px; height: 4px; background: var(--accent-blue); margin: 2rem auto; border-radius: 2px; }
+.divider { width: 60px; height: 4px; background: var(--border); margin: 2rem 0; border-radius: 2px; }
+.quote { border-left: 5px solid var(--accent-blue); padding: 1.5rem 2.5rem; margin: 2rem 0; background: #f0f5ff; border-radius: 0 12px 12px 0; }
+.quote p { color: var(--text); font-size: 1.6rem; font-weight: 600; max-width: none; line-height: 1.6; }
+.bullet-list { list-style: none; margin-top: 1.2rem; }
+.bullet-list li { padding: .6rem 0; padding-left: 1.4rem; position: relative; font-size: 1.3rem; line-height: 1.7; color: var(--muted); }
+.bullet-list li::before { content: ''; position: absolute; left: 0; top: 1.1rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-blue); }
+.bullet-list li strong { color: var(--text); font-weight: 600; }
+.speech-bubble { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.6rem; margin: .5rem 0; font-size: 1.2rem; color: var(--muted); font-style: italic; line-height: 1.6; }
+
+/* Grid & Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.3s, box-shadow 0.3s; }
+.card:hover { border-color: var(--accent-blue); box-shadow: 0 4px 20px rgba(37,99,235,0.08); }
+.card-coral { background-color: #fff1f2; border-color: #fecdd3; }
+.card-blue { background-color: #eff6ff; border-color: #bfdbfe; }
+.card-label { font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; font-weight: 700; }
+.card-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text); }
+.card-body { font-size: 1.2rem; line-height: 1.7; color: var(--muted); }
+
+/* Naming Specifics */
+.candidate { margin-top: 1.5rem; }
+.candidate-header { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.candidate-name { font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.02em; }
+.candidate-kr { font-size: 1.8rem; color: var(--muted); font-weight: 500; }
+.candidate-meaning { font-size: 1.4rem; font-style: italic; color: var(--muted); margin-bottom: 1.8rem; }
+
+.tagline-box { background: #f0f5ff; border: 1px solid #dbe5f5; border-radius: 12px; padding: 1.2rem 1.8rem; margin: .6rem 0; }
+.tagline-box.green-box { background: #ecfdf5; border-color: #d1fae5; }
+.tagline-box.purple-box { background: #f5f3ff; border-color: #e9e5ff; }
+.tagline-box.teal-box { background: #f0fdfa; border-color: #ccfbf1; }
+.tagline-box.amber-box { background: #fffbeb; border-color: #fde68a; }
+.tagline-label { font-size: 1rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: .4rem; font-weight: 700; }
+.tagline-text { font-size: 1.3rem; font-weight: 600; color: var(--text); }
+
+.compare-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; margin-top: 2rem; }
+@media(max-width:1300px) { .compare-grid { grid-template-columns: repeat(3, 1fr); } }
+@media(max-width:900px) { .compare-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:600px) { .compare-grid { grid-template-columns: 1fr; } }
+.compare-col { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; position: relative; overflow: hidden; }
+.compare-col::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.compare-col.blue::before { background: var(--accent-blue); }
+.compare-col.green::before { background: var(--accent-green); }
+.compare-col.purple::before { background: var(--accent-purple); }
+.compare-col.teal::before { background: var(--accent-teal); }
+.compare-col.amber::before { background: var(--accent-amber); }
+.compare-col h4 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+.compare-row { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px solid var(--border); font-size: 1.1rem; }
+.compare-row:last-child { border-bottom: none; }
+.compare-label { color: var(--muted); }
+.compare-value { font-weight: 600; text-align: right; }
+
+.table-wrap { overflow-x: auto; margin-top: 1.8rem; }
+table { width: 100%; border-collapse: collapse; font-size: 1.2rem; }
+th { background: #f1f5f9; color: var(--text); padding: 1rem 1.2rem; text-align: left; font-weight: 700; border-bottom: 2px solid var(--accent-blue); white-space: nowrap; }
+td { padding: .9rem 1.2rem; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; line-height: 1.6; }
+tr:hover td { background: #f8fafc; }
+
+/* Visual Layouts */
+.visual-flex { display: flex; gap: 4rem; align-items: flex-start; margin-top: 2.5rem; }
+.visual-info { flex: 1; }
+.visual-display { 
+    flex: 1.2; background: #f5f5f5; border-radius: 24px; height: 70vh; 
+    display: flex; align-items: center; justify-content: center; 
+    overflow: hidden; position: relative; cursor: pointer; 
+}
+
+/* Tap to Change UI 요소 */
+.visual-display::after {
+    content: "Tap to view UI Frame"; position: absolute; top: 1.5rem; right: 1.5rem;
+    background: rgba(255,255,255,0.9); border: 1px solid var(--border);
+    color: var(--muted); padding: 8px 16px; border-radius: 30px;
+    font-size: 0.9rem; font-weight: 600; pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); z-index: 20; transition: all 0.3s;
+}
+.visual-display.show-frame::after { content: "Tap to view Mockup"; background: var(--card); color: var(--text); }
+
+/* Image Wrapper & Toggle Logic */
+.img-wrapper { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.img-mockup, .img-frame { position: absolute; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.3s ease-in-out; }
+.scale-down { transform: scale(0.82); } 
+.scale-up { transform: scale(1.22); }   
+.img-frame { opacity: 0; }
+.show-frame .img-mockup { opacity: 0; }
+.show-frame .img-frame { opacity: 1; }
+
+/* Comparison Grid */
+.comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; width: 100%; }
+.comp-item { text-align: center; display: flex; flex-direction: column; }
+.comp-img-box { 
+    background: #f5f5f5; border-radius: 16px; 
+    width: 100%; aspect-ratio: 3 / 4; height: auto; 
+    margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; 
+    overflow: hidden; box-sizing: border-box; 
+}
+.comp-img-box img { width: 100%; height: 100%; object-fit: contain; }
+.comp-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+.comp-kw { font-size: 1rem; color: var(--muted); font-weight: 500; }
+
+/* Tags */
+.keyword-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+.kw-tag { padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 1rem; font-weight: 600; border: 1px solid var(--border); }
+.kw-green { background: #ecfdf5; color: var(--accent-green); border-color: #d1fae5; }
+.kw-orange { background: #fff7ed; color: var(--accent-amber); border-color: #ffedd5; }
+.kw-blue { background: #eff6ff; color: var(--accent-blue); border-color: #dbeafe; }
+
+/* Navigation */
+.nav { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+.nav a { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,0.15); display: block; transition: all 0.2s; }
+.nav a.active { background: var(--accent-blue); transform: scale(1.5); }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"></nav>
+
+<section class="slide cover" id="s0">
+<span class="slide-num">00</span>
+<h3 style="margin-bottom:2rem">KMI 의료 데이터 기반 초개인화 라이프코칭 앱</h3>
+<h1>브랜드 네이밍 &<br>비주얼 아이덴티티</h1>
+<div class="cover-line"></div>
+<p class="meta" style="font-weight: 600; color: var(--muted)">2026. 04 | Design Briefing</p>
+</section>
+
+<section class="slide" id="s1">
+<span class="slide-num">01</span>
+<h3>서비스 개요</h3>
+<h2>무엇을 만드는가</h2>
+<p style="margin-bottom:2rem">KMI 건강검진 데이터를 기반으로, 대사증후군 검진 이상 판정자에게 <strong style="color:var(--text)">유사프로필 코호트 비교 데이터</strong>와 <strong style="color:var(--text)">TTM 기반 맞춤 코칭</strong>을 제공하는 초개인화 라이프코칭 앱.</p>
+<div class="card-grid">
+<div class="card"><div class="card-label">핵심 기능 1</div><div class="card-title accent">유사프로필 코호트 비교</div><div class="card-body">100만+ 규모 데이터 내 나와 비슷한 프로필의 실제 변화 데이터. 그룹 내 위치 이동 시각화.</div></div>
+<div class="card"><div class="card-label">핵심 기능 2</div><div class="card-title accent">10주 여정 플랜</div><div class="card-body">식사·운동·생활습관 매일 기록. 30개 그룹 × 3개 영역 = 900개 시나리오 기반.</div></div>
+<div class="card"><div class="card-label">핵심 기능 3</div><div class="card-title accent">TTM 단계별 코칭</div><div class="card-body">숙고 전→숙고→준비→행동→유지 단계별 차별화 개입. 강요 없이 데이터로 보여줌.</div></div>
+<div class="card"><div class="card-label">데이터 규모</div><div class="card-title accent">89,000 → 1,000,000+</div><div class="card-body">9년간 연속 수검자 89,000명 분석 기반. 서비스 시 100만명+ 확대 가능.</div></div>
+</div>
+</section>
+
+<section class="slide" id="s2">
+<span class="slide-num">02</span>
+<h3>서비스의 본질</h3>
+<h2>이 서비스가 파는 것</h2>
+<div class="quote"><p>"바꾸세요"라고 말하지 않습니다.<br>"당신과 비슷한 347명에게 일어난 일"을 보여줄 뿐입니다.<br>판단은 사용자의 몫입니다.</p></div>
+<div class="divider"></div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card card-coral"><div class="card-title coral">기존 앱</div><div class="card-body">"목표를 달성하세요!" "이렇게 하세요!"<br>→ 강요형</div></div>
+<div class="card card-blue"><div class="card-title accent">hello 2.0</div><div class="card-body">"비슷한 사람 347명 중 147명이 10주 만에 정상으로 돌아왔습니다"<br>→ 데이터 제시형</div></div>
+</div>
+</section>
+
+<section class="slide" id="s3">
+<span class="slide-num">03</span>
+<h3>시장 분석과 네이밍의 당위성</h3>
+<h2>시장의 빈 공간이 네이밍의 기준이 되다</h2>
+<p style="margin-bottom:2rem">기존 건강 관리 앱들의 한계를 분석하여, 우리 서비스만이 점유할 수 있는 독보적인 <strong style="color:var(--text)">'화법(Tone of Voice)'</strong>을 네이밍의 핵심 기준으로 삼았습니다.</p>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card card-coral"><div class="card-label" style="color:var(--accent-coral)">기존 시장의 한계</div><div class="card-title coral">강요하거나, 방치하거나</div><div class="card-body">"위험합니다(경고)" 혹은 "이렇게 하세요(지시)". 수많은 헬스케어 앱들이 질환 특화나 범용성에 갇혀 초개인화된 행동 변화를 이끌어내지 못함.</div></div>
+<div class="card card-blue"><div class="card-label" style="color:var(--accent-blue)">우리의 화이트 스페이스</div><div class="card-title accent">데이터가 이끄는 자연스러운 변화</div><div class="card-body">TTM(범이론적 모델)을 기반으로, 나와 비슷한 코호트의 긍정적인 이동 궤적을 제시하여 유저 스스로 단계를 넘어가도록 유도함.</div></div>
+<div class="card card-blue"><div class="card-label" style="color:var(--accent-blue)">네이밍 연결점</div><div class="card-title accent">지시어가 아닌 '움직임과 흐름'</div><div class="card-body">따라서 브랜드 네임은 '고치다, 빼다, 맞추다' 같은 강제적 키워드를 배제하고 <strong style="color:var(--text)">'기록, 흐름, 이동, 증명'</strong>의 뉘앙스를 담아야 함.</div></div>
+</div>
+</section>
+
+<section class="slide" id="s4">
+<span class="slide-num">04</span>
+<h3>네이밍 전략</h3>
+<h2>도출 과정 및 조어 원칙</h2>
+<div class="quote"><p><strong>Core Concept:</strong><br>"유사 프로필의 궤적을 따라가는 자연스러운 이동과 기록"</p></div>
+<div class="divider"></div>
+<ul class="bullet-list" style="max-width:1920px">
+<li><strong>컨셉 키워드 추출:</strong> 이동(Move/Leap), 흐름(Flow), 기록(Track), 증명(Prove), 코호트(Cohort/Profile)</li>
+<li><strong>조어(Coined Word) 원칙 적용:</strong> 상표권 확보 및 앱 시장 내 독보적인 식별력을 위해, 흔한 일반 명사나 조합을 배제하고 핵심 의미들을 결합한 <strong style="color:var(--text)">100% 완전 조어 개발</strong>에 집중.</li>
+<li><strong>발화력 및 확장성 필터링:</strong> 대사증후군을 넘어 비만·당뇨 등 범용 질환으로의 비즈니스 확장성을 고려, 입에 착 붙는 부드럽고 긍정적인 발음(2~3음절)으로 정제.</li>
+<li><strong>시장 충돌 검증:</strong> KIPRIS 선행 상표 조사 및 국내외 앱스토어 전수 조사를 통해 부정적 어감 및 동일 상표 필터링 완료.</li>
+</ul>
+</section>
+
+<section class="slide" id="s5">
+<span class="slide-num">05</span>
+<h3>Candidate 1</h3>
+<div class="candidate">
+<div class="candidate-header"><span class="candidate-name accent">FLISE</span><span class="candidate-kr">플리즈</span></div>
+<div class="candidate-meaning">흐르듯 도약하며 올라가다</div>
+</div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="card-label">어원</div><div class="card-title">Flow + Leap + Rise</div><div class="card-body">3개 단어의 축약. 매일의 기록이 흐르고(Flow), 코호트 내 위치가 도약하고(Leap), 건강 지표가 올라간다(Rise).</div></div>
+<div class="card"><div class="card-label">소리</div><div class="card-title">3음절 · FL + S</div><div class="card-body">'FL' 부드러운 시작 + 'S' 깔끔 마무리. "please" 발음과 유사해 한번 들으면 기억에 남음.</div></div>
+<div class="card"><div class="card-label">한글 표기</div><div class="card-title">플리즈</div><div class="card-body">상표 출원 시 영문 FLISE + 한글 플리즈 병기 출원 권장.</div></div>
+<div class="card"><div class="card-label">충돌 · 상표</div><div class="card-title green">완벽하게 깨끗</div><div class="card-body">완전한 조어. 국내외 동일 이름 전무. 검색 독점 확보. 상표 식별력 가장 강함.</div></div>
+</div>
+<div style="margin-top:1.5rem">
+<div class="tagline-box"><div class="tagline-label">원라이너</div><div class="tagline-text">"매일의 기록이 흐르고, 도약하고, 올라갑니다"</div></div>
+<div class="tagline-box"><div class="tagline-label">설명형</div><div class="tagline-text">"유사프로필 데이터와 함께 흐르는 10주 건강 여정"</div></div>
+</div>
+<p style="font-size:1.2rem;margin-top:1rem;color:var(--muted)"><strong style="color:var(--text)">발화 테스트:</strong></p>
+<div class="speech-bubble">"플리즈 써봤어? 검진 결과 넣으면 비슷한 사람들 데이터 보여줘."</div>
+<div class="speech-bubble">"플리즈에서 이번 달 위치 올라갔어."</div>
+</section>
+
+<section class="slide" id="s6">
+<span class="slide-num">06</span>
+<h3>Candidate 2</h3>
+<div class="candidate">
+<div class="candidate-header"><span class="candidate-name green">FLOZE</span><span class="candidate-kr">플로즈</span></div>
+<div class="candidate-meaning">흐르듯 편안하게</div>
+</div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="card-label">어원</div><div class="card-title">Flow + Ease</div><div class="card-body">바꾸라고 강요하며 힘들게 만들지 않습니다. 코호트 데이터가 흐르는(Flow) 방향을 따라, 가장 편안하게(Ease) 단계를 넘어갑니다.</div></div>
+<div class="card"><div class="card-label">소리</div><div class="card-title">2음절 · FL + Z</div><div class="card-body">영어 단어 'Flows(흐른다)'와 발음이 완벽하게 동일합니다. 서비스의 본질인 '데이터의 흐름'이 직관적으로 들립니다.</div></div>
+<div class="card"><div class="card-label">한글 표기</div><div class="card-title">플로즈</div><div class="card-body">영문 FLOZE + 한글 플로즈 병기 출원 권장.</div></div>
+<div class="card"><div class="card-label">충돌 · 상표</div><div class="card-title green">깨끗</div><div class="card-body">동일 이름 의료/건강 서비스 전무. KIPRIS 44류, 09류 완전 조어로 상표 등록 매우 유리.</div></div>
+</div>
+<div style="margin-top:1.5rem">
+<div class="tagline-box green-box"><div class="tagline-label">원라이너</div><div class="tagline-text">"강요 없이 가장 편안하게, 흐르듯 변하는 건강의 궤적"</div></div>
+<div class="tagline-box green-box"><div class="tagline-label">설명형</div><div class="tagline-text">"나와 비슷한 사람들의 흐름을 따라, 가장 편안하게 넘나드는 건강 여정"</div></div>
+</div>
+<p style="font-size:1.2rem;margin-top:1rem;color:var(--muted)"><strong style="color:var(--text)">발화 테스트:</strong></p>
+<div class="speech-bubble">"플로즈 써봤어? 알아서 비슷한 사람들 데이터 보여주니까 편해."</div>
+<div class="speech-bubble">"플로즈에서 내 위치가 스르륵 바뀌었어."</div>
+</section>
+
+<section class="slide" id="s7">
+<span class="slide-num">07</span>
+<h3>Candidate 3</h3>
+<div class="candidate">
+<div class="candidate-header"><span class="candidate-name teal">TRAFIT</span><span class="candidate-kr">트래핏</span></div>
+<div class="candidate-meaning">추적하며 맞추다</div>
+</div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="card-label">어원</div><div class="card-title">Track + Fit</div><div class="card-body">유사프로필 내 위치를 추적하고(Track), 나에게 맞는 건강을 찾는다(Fit). 매일의 기록을 트래킹하며 건강을 맞춰간다.</div></div>
+<div class="card"><div class="card-label">소리</div><div class="card-title">3음절 · TR + F + T</div><div class="card-body">'TR' 강한 시작(ㅌ) + 'F' 마찰음 + 'T' 파열음 마무리(ㅌ). 시작과 끝 모두 ㅌ. 가장 단단하고 기능적.</div></div>
+<div class="card"><div class="card-label">한글 표기</div><div class="card-title">트래핏</div><div class="card-body">영문 TRAFIT + 한글 트래핏 병기 출원 권장.</div></div>
+<div class="card"><div class="card-label">충돌 · 상표</div><div class="card-title green">깨끗</div><div class="card-body">동일 이름 서비스 전무. 완전 조어. 서비스 기능이 이름에서 직접 전달됨.</div></div>
+</div>
+<div style="margin-top:1.5rem">
+<div class="tagline-box teal-box"><div class="tagline-label">원라이너</div><div class="tagline-text">"추적하고, 비교하고, 맞추다"</div></div>
+<div class="tagline-box teal-box"><div class="tagline-label">설명형</div><div class="tagline-text">"유사프로필을 추적하고, 나에게 맞는 건강 여정을 기록하다"</div></div>
+</div>
+<p style="font-size:1.2rem;margin-top:1rem;color:var(--muted)"><strong style="color:var(--text)">발화 테스트:</strong></p>
+<div class="speech-bubble">"트래핏 써봤어? 검진 결과 넣으면 비슷한 사람들 추적해서 보여줘."</div>
+<div class="speech-bubble">"트래핏에서 이번 달 위치 봤어?"</div>
+</section>
+
+<section class="slide" id="s8">
+<span class="slide-num">08</span>
+<h3>Candidate 4</h3>
+<div class="candidate">
+<div class="candidate-header"><span class="candidate-name purple">PRUVE</span><span class="candidate-kr">프루브</span></div>
+<div class="candidate-meaning">프로필이 이동하다 · 증명하다</div>
+</div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="card-label">어원</div><div class="card-title">Profile + Move</div><div class="card-body">나와 비슷한 프로필(Profile)을 가진 그룹 안에서 건강하게 이동(Move)하며, 100만 데이터로 나의 변화를 증명(Prove)하다.</div></div>
+<div class="card"><div class="card-label">소리</div><div class="card-title">2음절 · PR + V</div><div class="card-body">'PR'로 시작하여 전문가적인 톤을 주며, 입에 착 감기는 발음. 'Prove(증명하다)'와 동음이의어로 강력한 신뢰감을 확보.</div></div>
+<div class="card"><div class="card-label">한글 표기</div><div class="card-title">프루브</div><div class="card-body">영문 PRUVE + 한글 프루브 병기 출원 권장.</div></div>
+<div class="card"><div class="card-label">충돌 · 상표</div><div class="card-title green">깨끗</div><div class="card-body">동일 이름 앱 전무. 완전 조어로 상표 등록 유리하며 B2B 및 의료 연계 시 가장 든든한 네이밍.</div></div>
+</div>
+<div style="margin-top:1.5rem">
+<div class="tagline-box purple-box"><div class="tagline-label">원라이너</div><div class="tagline-text">"당신과 닮은 데이터로, 당신의 내일을 증명하다"</div></div>
+<div class="tagline-box purple-box"><div class="tagline-label">설명형</div><div class="tagline-text">"100만 명의 유사프로필 데이터가 증명하는 나만의 건강 여정"</div></div>
+</div>
+<p style="font-size:1.2rem;margin-top:1rem;color:var(--muted)"><strong style="color:var(--text)">발화 테스트:</strong></p>
+<div class="speech-bubble">"프루브 써봤어? 비슷한 사람들 데이터로 내 건강 증명해준대."</div>
+<div class="speech-bubble">"프루브에서 내 프로필 위치 이동했어."</div>
+</section>
+
+<section class="slide" id="s9">
+<span class="slide-num">09</span>
+<h3>Candidate 5</h3>
+<div class="candidate">
+<div class="candidate-header"><span class="candidate-name amber">COHVE</span><span class="candidate-kr">코브</span></div>
+<div class="candidate-meaning">코호트가 이동하다</div>
+</div>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="card-label">어원</div><div class="card-title">Cohort + Move</div><div class="card-body">기획의 핵심인 '코호트(Cohort)' 무리가 더 건강한 방향으로 함께 이동(Move)하는 긍정적이고 자연스러운 흐름.</div></div>
+<div class="card"><div class="card-label">소리</div><div class="card-title">2음절 · C + V</div><div class="card-body">발음이 세련되고 둥글어 거부감이 없음. IT/테크 기반 초개인화 서비스의 무드를 2음절로 가장 직관적이고 트렌디하게 전달.</div></div>
+<div class="card"><div class="card-label">한글 표기</div><div class="card-title">코브</div><div class="card-body">영문 COHVE + 한글 코브 병기 출원 권장.</div></div>
+<div class="card"><div class="card-label">충돌 · 상표</div><div class="card-title green">깨끗</div><div class="card-body">기획 핵심 단어를 전면에 내세운 조어로 09류, 44류 내 충돌 없음. 짧은 음절의 강력한 발화력과 상표 독점력 동시 확보.</div></div>
+</div>
+<div style="margin-top:1.5rem">
+<div class="tagline-box amber-box"><div class="tagline-label">원라이너</div><div class="tagline-text">"나와 비슷한 사람들의 무리가 움직이는 긍정적인 흐름"</div></div>
+<div class="tagline-box amber-box"><div class="tagline-label">설명형</div><div class="tagline-text">"유사프로필 코호트 무리와 함께 자연스럽게 이동하는 건강 지표"</div></div>
+</div>
+<p style="font-size:1.2rem;margin-top:1rem;color:var(--muted)"><strong style="color:var(--text)">발화 테스트:</strong></p>
+<div class="speech-bubble">"코브 써봤어? 코호트 무리별로 내 위치를 보여줘."</div>
+<div class="speech-bubble">"코브에서 다음 단계로 넘어갔어."</div>
+</section>
+
+<section class="slide" id="s10">
+<span class="slide-num">10</span>
+<h3>비교 분석</h3>
+<h2>5개 후보 한눈에</h2>
+<div class="compare-grid">
+<div class="compare-col blue"><h4 class="accent">FLISE<br><span style="font-size:1rem;color:var(--muted);font-weight:400">플리즈</span></h4>
+<div class="compare-row"><span class="compare-label">어원</span><span class="compare-value">Flow+Leap+Rise</span></div>
+<div class="compare-row"><span class="compare-label">음절</span><span class="compare-value">3음절</span></div>
+<div class="compare-row"><span class="compare-label">소리</span><span class="compare-value">부드러움+깔끔</span></div>
+<div class="compare-row"><span class="compare-label">톤앤매너</span><span class="compare-value">스토리텔링</span></div>
+<div class="compare-row"><span class="compare-label">그룹 이동</span><span class="compare-value accent">★★★</span></div>
+<div class="compare-row"><span class="compare-label">상표 전망</span><span class="compare-value accent">가장 유리</span></div>
+</div>
+<div class="compare-col green"><h4 class="green">FLOZE<br><span style="font-size:1rem;color:var(--muted);font-weight:400">플로즈</span></h4>
+<div class="compare-row"><span class="compare-label">어원</span><span class="compare-value">Flow+Ease</span></div>
+<div class="compare-row"><span class="compare-label">음절</span><span class="compare-value">2음절</span></div>
+<div class="compare-row"><span class="compare-label">소리</span><span class="compare-value">부드러움+편안함</span></div>
+<div class="compare-row"><span class="compare-label">톤앤매너</span><span class="compare-value">친근+자연스러움</span></div>
+<div class="compare-row"><span class="compare-label">그룹 이동</span><span class="compare-value green">★★★</span></div>
+<div class="compare-row"><span class="compare-label">상표 전망</span><span class="compare-value green">유리</span></div>
+</div>
+<div class="compare-col teal"><h4 class="teal">TRAFIT<br><span style="font-size:1rem;color:var(--muted);font-weight:400">트래핏</span></h4>
+<div class="compare-row"><span class="compare-label">어원</span><span class="compare-value">Track+Fit</span></div>
+<div class="compare-row"><span class="compare-label">음절</span><span class="compare-value">3음절</span></div>
+<div class="compare-row"><span class="compare-label">소리</span><span class="compare-value">강함+기능적</span></div>
+<div class="compare-row"><span class="compare-label">톤앤매너</span><span class="compare-value">실용+테크</span></div>
+<div class="compare-row"><span class="compare-label">그룹 이동</span><span class="compare-value">★★☆</span></div>
+<div class="compare-row"><span class="compare-label">상표 전망</span><span class="compare-value teal">유리</span></div>
+</div>
+<div class="compare-col purple"><h4 class="purple">PRUVE<br><span style="font-size:1rem;color:var(--muted);font-weight:400">프루브</span></h4>
+<div class="compare-row"><span class="compare-label">어원</span><span class="compare-value">Profile+Move</span></div>
+<div class="compare-row"><span class="compare-label">음절</span><span class="compare-value">2음절</span></div>
+<div class="compare-row"><span class="compare-label">소리</span><span class="compare-value">무게감+신뢰</span></div>
+<div class="compare-row"><span class="compare-label">톤앤매너</span><span class="compare-value">의료/B2B 신뢰</span></div>
+<div class="compare-row"><span class="compare-label">그룹 이동</span><span class="compare-value purple">★★★</span></div>
+<div class="compare-row"><span class="compare-label">상표 전망</span><span class="compare-value purple">유리</span></div>
+</div>
+<div class="compare-col amber"><h4 class="amber">COHVE<br><span style="font-size:1rem;color:var(--muted);font-weight:400">코브</span></h4>
+<div class="compare-row"><span class="compare-label">어원</span><span class="compare-value">Cohort+Move</span></div>
+<div class="compare-row"><span class="compare-label">음절</span><span class="compare-value">2음절</span></div>
+<div class="compare-row"><span class="compare-label">소리</span><span class="compare-value">세련됨+트렌디</span></div>
+<div class="compare-row"><span class="compare-label">톤앤매너</span><span class="compare-value">초개인화 IT</span></div>
+<div class="compare-row"><span class="compare-label">그룹 이동</span><span class="compare-value amber">★★★</span></div>
+<div class="compare-row"><span class="compare-label">상표 전망</span><span class="compare-value amber">유리</span></div>
+</div>
+</div>
+<p style="margin-top:1.5rem;font-size:1.2rem">5개 후보 모두 <strong style="color:var(--text)">완전한 조어</strong>로, 국내외 앱 시장 충돌 없음 확인 완료. 일반 명사 대비 상표 등록 식별력 우위.</p>
+</section>
+
+<section class="slide" id="s11">
+<span class="slide-num">11</span>
+<h3>상표 등록 검토</h3>
+<h2>KIPRIS 선행상표 조사 가이드</h2>
+<p style="margin-bottom:1.5rem">5개 후보 모두 조어로 식별력이 높아 상표 등록에 유리. 아래 절차로 최종 확인 필요.</p>
+<div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><div class="card-label">검색 분류</div><div class="card-title">제44류 + 제9류</div><div class="card-body">44류(의료·건강관리업) + 9류(앱/소프트웨어). 두 분류 모두 출원 권장.</div></div>
+<div class="card"><div class="card-label">검색 방법</div><div class="card-title">영문 + 한글 병기</div><div class="card-body">FLISE, FLOZE, TRAFIT, PRUVE, COHVE 각각 영문·한글 모두 검색. 유사 발음 변형도 조회.</div></div>
+<div class="card"><div class="card-label">조어의 이점</div><div class="card-title">식별력 우위</div><div class="card-body">일반 영단어 조합은 식별력 부족으로 거절 리스크가 존재하나, 조어는 고유성이 인정되어 등록 가능성 높음.</div></div>
+<div class="card"><div class="card-label">권장 액션</div><div class="card-title">변리사 상담 → 출원</div><div class="card-body">KIPRIS 1차 스크리닝 후, 변리사 정밀 검토. 후보 확정 전 병행 진행 가능.</div></div>
+</div>
+<div class="divider"></div>
+<h2 style="font-size:1.5rem">5개 후보 상표 리스크 평가</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>후보</th><th>영문</th><th>한글 병기</th><th>앱 시장 충돌</th><th>상표 등록 전망</th></tr></thead>
+<tbody>
+<tr><td><strong class="accent">FLISE</strong></td><td>FLISE</td><td>플리즈</td><td>없음</td><td><strong class="accent">가장 유리 — 완전 조어, 유사 상표 가능성 매우 낮음</strong></td></tr>
+<tr><td><strong class="green">FLOZE</strong></td><td>FLOZE</td><td>플로즈</td><td>없음</td><td><strong class="green">유리 — 조어. "FLOWS"와 발음이 같아 의미 전달이 좋으며 상표 식별력 우수</strong></td></tr>
+<tr><td><strong class="teal">TRAFIT</strong></td><td>TRAFIT</td><td>트래핏</td><td>없음</td><td><strong class="teal">유리 — 조어. "TRACK+FIT" 결합이지만 조어로서 식별력 인정 가능</strong></td></tr>
+<tr><td><strong class="purple">PRUVE</strong></td><td>PRUVE</td><td>프루브</td><td>없음</td><td><strong class="purple">유리 — 조어. "PROVE" 연상 발음이나 고유 스펠링으로 식별력 인정 가능</strong></td></tr>
+<tr><td><strong class="amber">COHVE</strong></td><td>COHVE</td><td>코브</td><td>없음</td><td><strong class="amber">가장 유리 — 완전 조어. 고유성이 뛰어나 유사 상표 충돌 확률 매우 낮음</strong></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="slide" id="s12" style="background:#1a1a2e; color:#fff">
+<span class="slide-num">12</span>
+<h3 style="color:#94a3b8">Part 2. Visual Identity</h3>
+<h2 style="color:#fff">브랜드 경험의 시각화</h2>
+<p style="color:#94a3b8; max-width:900px">네이밍에서 도출된 '흐름, 이동, 증명'의 가치를 실제 앱 환경에서 어떻게 경험하게 할 것인가에 대한 3가지 시각적 해답을 제안합니다.</p>
+<div class="divider" style="background:#334155"></div>
+<div class="card-grid">
+<div class="card" style="background:#24243e; border:none"><div class="card-title" style="color:#fff">Concept A. Green</div><div class="card-body" style="color:#94a3b8">Natural Flow<br>자연스러운 회복의 궤적</div></div>
+<div class="card" style="background:#24243e; border:none"><div class="card-title" style="color:#fff">Concept B. Orange</div><div class="card-body" style="color:#94a3b8">Human Warmth<br>따뜻한 온기와 생동감</div></div>
+<div class="card" style="background:#24243e; border:none"><div class="card-title" style="color:#fff">Concept C. Blue</div><div class="card-body" style="color:#94a3b8">Data Trust<br>명확한 데이터와 신뢰</div></div>
+</div>
+</section>
+
+<section class="slide" id="s13">
+<span class="slide-num">13</span>
+<h3>Visual Concept A</h3>
+<h2>Natural Flow</h2>
+<div class="visual-flex">
+<div class="visual-info">
+<div class="keyword-group">
+<div class="kw-tag kw-green">Balance</div><div class="kw-tag kw-green">Recovery</div><div class="kw-tag kw-green">Steady</div><div class="kw-tag kw-green">Ease</div>
+</div>
+<p style="font-size:1.25rem; color:var(--muted); margin-bottom:2.5rem">시각적 압박감을 덜어내고, 편안한 공원 산책처럼 자연스러운 건강 회복 과정을 은유합니다. 일러스트 헤더를 통해 '매일의 기록'이 주는 심리적 부담을 낮추고, 내 몸의 균형을 되찾아가는 긍정적인 여정을 시각화합니다.</p>
+<ul style="list-style:none; line-height:2.2; font-weight: 500;">
+<li>• <strong>Color:</strong> Sage Green & Mint</li>
+<li>• <strong>Graphic:</strong> 유기적인 곡선과 자연 일러스트 헤더</li>
+<li>• <strong>Target:</strong> 일상의 소소한 기록과 회복에 가치를 두는 유저</li>
+</ul>
+</div>
+<div class="visual-display" onclick="this.classList.toggle('show-frame')">
+    <div class="img-wrapper">
+        <img src="01.png" class="img-mockup" alt="Concept A Mockup">
+        <img src="01_frame.png" class="img-frame" alt="Concept A Frame">
+    </div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="s14">
+<span class="slide-num">14</span>
+<h3>Visual Concept B</h3>
+<h2>Human-centric Warmth</h2>
+<div class="visual-flex">
+<div class="visual-info">
+<div class="keyword-group">
+<div class="kw-tag kw-orange">Warmth</div><div class="kw-tag kw-orange">Intimacy</div><div class="kw-tag kw-orange">Vitality</div><div class="kw-tag kw-orange">Positive</div>
+</div>
+<p style="font-size:1.25rem; color:var(--muted); margin-bottom:2.5rem">차가운 의료 데이터를 사람의 온기로 치환한 컨셉입니다. 생기 있는 오렌지 솔리드 헤더를 통해 코호트(유사 그룹)가 주는 정서적 유대감을 강조하며, 행동 변화를 위한 강력한 동기부여와 생동감을 전달합니다.</p>
+<ul style="list-style:none; line-height:2.2; font-weight: 500;">
+<li>• <strong>Color:</strong> Vivid Orange & Amber</li>
+<li>• <strong>Graphic:</strong> 볼륨감 있는 컬러 블록과 친근한 타이포그래피</li>
+<li>• <strong>Target:</strong> 확실한 동기부여와 커뮤니티적 지지가 필요한 유저</li>
+</ul>
+</div>
+<div class="visual-display" onclick="this.classList.toggle('show-frame')">
+    <div class="img-wrapper">
+        <img src="02.png" class="img-mockup scale-down" alt="Concept B Mockup">
+        <img src="02_frame.png" class="img-frame" alt="Concept B Frame">
+    </div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="s15">
+<span class="slide-num">15</span>
+<h3>Visual Concept C</h3>
+<h2>Data-driven Trust</h2>
+<div class="visual-flex">
+<div class="visual-info">
+<div class="keyword-group">
+<div class="kw-tag kw-blue">Clarity</div><div class="kw-tag kw-blue">Trust</div><div class="kw-tag kw-blue">Insight</div><div class="kw-tag kw-blue">Prove</div>
+</div>
+<p style="font-size:1.25rem; color:var(--muted); margin-bottom:2.5rem">KMI 100만 데이터가 가진 전문성과 분석의 정교함을 전면에 내세웁니다. 선명한 딥블루 솔리드 헤더를 사용하여 객관적인 통찰을 제공하며, 의료 데이터 기반의 고도화된 케어 서비스라는 신뢰감을 가장 명확히 전달합니다.</p>
+<ul style="list-style:none; line-height:2.2; font-weight: 500;">
+<li>• <strong>Color:</strong> Cobalt Blue & Deep Navy</li>
+<li>• <strong>Graphic:</strong> 정돈된 그리드 레이아웃과 데이터 중심의 UI</li>
+<li>• <strong>Target:</strong> 정교한 데이터 분석과 전문가적 신뢰를 선호하는 유저</li>
+</ul>
+</div>
+<div class="visual-display" onclick="this.classList.toggle('show-frame')">
+    <div class="img-wrapper">
+        <img src="03.png" class="img-mockup scale-up" alt="Concept C Mockup">
+        <img src="03_frame.png" class="img-frame" alt="Concept C Frame">
+    </div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="s16">
+<span class="slide-num">16</span>
+<h3>Visual Comparison</h3>
+<h2>비주얼 컨셉 비교</h2>
+<div class="comparison-grid">
+    <div class="comp-item">
+        <div class="comp-img-box"><img src="01.png" alt="1안"></div>
+        <div class="comp-title green" style="font-size:1.3rem">Natural Flow</div>
+        <div class="comp-kw">회복 · 균형 · 평온</div>
+    </div>
+    <div class="comp-item">
+        <div class="comp-img-box"><img src="02.png" class="scale-down" alt="2안"></div>
+        <div class="comp-title amber" style="font-size:1.3rem">Human Warmth</div>
+        <div class="comp-kw">생동감 · 유대감 · 에너지</div>
+    </div>
+    <div class="comp-item">
+        <div class="comp-img-box"><img src="03.png" class="scale-up" alt="3안"></div>
+        <div class="comp-title accent" style="font-size:1.3rem">Data Trust</div>
+        <div class="comp-kw">신뢰 · 전문성 · 통찰</div>
+    </div>
+</div>
+</section>
+
+<section class="slide" id="s17">
+<span class="slide-num">17</span>
+<h3>Conclusion</h3>
+<h2>Next Steps</h2>
+<div class="card-grid">
+<div class="card"><div class="card-title">네이밍 & 비주얼 확정</div><div class="card-body">5개 네이밍 후보와 3개 비주얼 컨셉 중 최종 방향성 선정 및 의사결정</div></div>
+<div class="card"><div class="card-title">디자인 가이드라인 구축</div><div class="card-body">선정된 컨셉을 바탕으로 컬러, 타이포그래피, 컴포넌트 라이브러리 상세화</div></div>
+<div class="card"><div class="card-title">UX/UI 고도화</div><div class="card-body">데이터 시각화 요소 및 10주 여정 플랜의 상세 화면 설계 및 프로토타이핑</div></div>
+</div>
+<div style="margin-top:4rem;text-align:center"><p style="color:#bbb;font-size:1.1rem; font-weight: 700;">— END OF DOCUMENT —</p></div>
+</section>
+
+<script>
+// 1. Navigation dots observer
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+slides.forEach((_, i) => { 
+    const a = document.createElement('a'); 
+    a.href = '#s' + i; 
+    a.dataset.idx = i; 
+    nav.appendChild(a) 
+});
+const dots = nav.querySelectorAll('a');
+const observer = new IntersectionObserver(entries => { 
+    entries.forEach(e => { 
+        if (e.isIntersecting) { 
+            const id = e.target.id; 
+            dots.forEach(d => { 
+                d.classList.toggle('active', d.getAttribute('href') === '#' + id) 
+            }) 
+        } 
+    }) 
+}, { threshold: 0.5 });
+slides.forEach(s => observer.observe(s));
+
+// 2. Keyboard Navigation Fix (키보드로 부드럽게 한 장씩 이동)
+window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'PageDown', 'Space'].includes(e.code)) {
+        e.preventDefault();
+        const currentIdx = Math.round(window.scrollY / window.innerHeight);
+        const nextIdx = Math.min(currentIdx + 1, slides.length - 1);
+        slides[nextIdx].scrollIntoView({ behavior: 'smooth' });
+    }
+    if (['ArrowUp', 'PageUp'].includes(e.code)) {
+        e.preventDefault();
+        const currentIdx = Math.round(window.scrollY / window.innerHeight);
+        const prevIdx = Math.max(currentIdx - 1, 0);
+        slides[prevIdx].scrollIntoView({ behavior: 'smooth' });
+    }
+});
+</script>
+</body>
+</html>
